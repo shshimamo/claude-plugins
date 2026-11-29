@@ -84,13 +84,16 @@ Claude Code plugins by shshimamo
 | `/dev exec` | 計画に従って実装を実行 |
 
 **`/dev plan` の流れ:**
-1. タスク種別を判断（new / feature / bugfix / refactor）
-2. 既存コードを調査（Grep + 参照追跡で芋づる式に理解）
-3. 調査結果を `investigation.md` に記録
-4. 仕様と調査結果をもとに計画を精緻化
-5. スコープに応じてシーケンス図・DB設計・タスクリストを生成
+1. 仕様をヒアリングし、プロジェクト名・フィーチャー名を決める
+2. `decisions.md`（決定）と `questions.md`（問い）を作る。以降は、合意するたびに次へ進む前に書く
+3. タスク種別を判断（new / feature / bugfix / refactor）
+4. 既存コードを調査し、`investigation/` に記録して用語をそろえる
+5. 大事な問いを 1 つずつ決める（試さないと決められないことは、先に小さく試す）
+6. `plan.md`、種別に応じたシーケンス図・DB設計など、`tasks.md` を作る
 
-保存先: `~/.dev/<project-name>/<feature-name>/`
+決定の内容は `decisions.md` だけに書き、ほかのファイルからは `D12` のような番号で参照する。
+
+保存先: `~/.claude-plugins/dev/<project-name>/<feature-name>/`
 
 ---
 
