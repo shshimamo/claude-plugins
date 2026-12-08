@@ -1,7 +1,7 @@
 ---
 name: figure
-description: 会話の説明やPRの概要を開発の図にする。「/figure」で直前の説明を図にしたHTMLを保存してブラウザで開く、「/figure publish」でそのHTMLをArtifactとして公開する、「/figure md」でMermaid入りmdにしてmoで開く、「/figure pr」でブランチの差分から図付きのPR概要を作る。ユーザーが「図にして」「図で見せて」と頼んだときに使う。頼まれていない説明では使わない。
-version: 1.4.0
+description: 会話の説明やPRの概要を開発の図にする。「/figure」で直前の説明を図にしたHTMLを保存する、「/figure publish」でそのHTMLをArtifactとして公開する、「/figure md」でMermaid入りmdにしてmoで開く、「/figure pr」でブランチの差分から図付きのPR概要を作る。ユーザーが「図にして」「図で見せて」と頼んだときに使う。頼まれていない説明では使わない。
+version: 1.4.1
 ---
 
 # Figure スキル
@@ -18,14 +18,13 @@ version: 1.4.0
 
 ## 呼び出しパターン
 
-### `/figure [対象]`（標準: HTML を保存して開く）
+### `/figure [対象]`（標準: HTML を保存する）
 
 1. 対象を決める。指定がなければ直前の説明を対象にする
 2. artifact-design スキルを読み込む（HTML を書く前に必須）
-3. 下の「図の作り方」と「HTML の見本」に沿って、SVG で図を描いた HTML を保存先に書く
-4. `open <ファイル>` でブラウザで開く。Artifact としては公開しない
-5. 返信は結論1〜2行と HTML のパスだけ
-6. 修正を頼まれたら同じファイルを書き直し、もう一度 `open` する
+3. 下の「図の作り方」と「HTML の見本」に沿って、SVG で図を描いた HTML を保存先に書く。開かない・Artifact として公開しない
+4. 返信は結論1〜2行と HTML のパスだけ
+5. 修正を頼まれたら同じファイルを書き直す
 
 ### `/figure publish [対象]`
 

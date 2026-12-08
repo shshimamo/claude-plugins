@@ -1,6 +1,6 @@
 {
   "name": "figure",
-  "description": "会話の説明やPRの概要を開発の図にする。標準はHTMLを保存してブラウザで開き、Artifactとして公開したり、Mermaid入りmdをmoで開いたりもできる。",
+  "description": "会話の説明やPRの概要を開発の図にする。標準はHTMLを保存し、Artifactとして公開したり、Mermaid入りmdをmoで開いたりもできる。",
   "author": {
     "name": "shshimamo"
   }
