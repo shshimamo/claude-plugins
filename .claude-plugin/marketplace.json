@@ -48,7 +48,7 @@
     },
     {
       "name": "figure",
-      "description": "会話の説明やPRの概要を開発の図にする。標準はArtifact（HTML）で表示し、Mermaid入りmdをmoで開くこともできる。",
+      "description": "会話の説明やPRの概要を開発の図にする。標準はHTMLを保存してブラウザで開き、Artifactとして公開したり、Mermaid入りmdをmoで開いたりもできる。",
       "source": "./plugins/figure"
     }
   ]
