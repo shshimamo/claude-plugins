@@ -1,7 +1,7 @@
 ---
 name: figure
 description: 会話の説明やPRの概要を開発の図にする。「/figure」で直前の説明を図にしてArtifact（HTML）で表示する、「/figure md」でMermaid入りmdにしてmoで開く、「/figure pr」でブランチの差分から図付きのPR概要を作る。ユーザーが「図にして」「図で見せて」と頼んだときに使う。頼まれていない説明では使わない。
-version: 1.1.0
+version: 1.2.0
 ---
 
 # Figure スキル
@@ -22,7 +22,7 @@ version: 1.1.0
 
 1. 対象を決める。指定がなければ直前の説明を対象にする
 2. artifact-design スキルを読み込む（Artifact を書く前に必須）
-3. 下の「図の作り方」に沿って、SVG で図を描いた HTML を保存先に書く
+3. 下の「図の作り方」と「Artifact の見本」に沿って、SVG で図を描いた HTML を保存先に書く
 4. Artifact ツールで公開する。修正時は同じファイルパスで再公開し、同じ URL を保つ
 5. 返信は結論1〜2行と Artifact の URL だけ
 
@@ -84,6 +84,22 @@ PR の本文に貼るため、Artifact ではなく md で作る。
 | 変更 | 前後で何が変わり、どの順で移すか | flowchart を前後に並べる |
 | 判断 | 案をどの観点で比べ、何を選ぶか | 表 / quadrantChart |
 
+### Artifact の見本
+
+Artifact で描くときは、図の形が決まったらその形の見本を1つだけ読む（`examples/` に置いてある）。
+
+| 図の形 | 見本 |
+|---|---|
+| やりとり（シーケンス図） | `example-sequence.html` |
+| 処理の分かれ道（フローチャート） | `example-flowchart.html` |
+| 構造 | `example-architecture.html` |
+| 状態 | `example-state.html` |
+| データの関係（ER図） | `example-er.html` |
+| 配置 | `example-deployment.html` |
+
+- 見本から取るのは、形・配置・矢印の描き方（直角に曲げる、矢印の文字に背景を敷く、強調は1〜2か所）
+- 色・フォント・ダークモードは artifact-design に従う（見本はライト版だけで、独自のフォントと色を使っている）
+
 ### どの図にも守ること
 
 - **タイトル**: Artifact は図のすぐ上の見出しに、Mermaid は先頭の `---` で囲んだ frontmatter の `title:` に書く。変更の前後に関わる図は「今の〜」「直した後の〜」と分かるようにする
@@ -122,3 +138,5 @@ PR の本文に貼るため、Artifact ではなく md で作る。
 ---
 
 図の作法は [figure-docs](https://github.com/u-ichi/agent-plugins/tree/main/plugins/figure-docs)（MIT License, Copyright (c) 2026 u-ichi）を元に、開発の図・Artifact・Mermaid・mo 向けに書き直したもの。ライセンスは `LICENSES/figure-docs.txt` を参照。
+
+`examples/` の見本は [diagram-design](https://github.com/cathrynlavery/diagram-design)（MIT License, Copyright (c) 2025 Cathryn Lavery）のものをそのまま置いている。ライセンスは `LICENSES/diagram-design.txt` を参照。
