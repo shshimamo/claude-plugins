@@ -1,7 +1,7 @@
 ---
 name: figure
-description: 会話の説明やPRの概要を開発の図にする。「/figure」で直前の説明を図にしたHTMLを保存する、「/figure publish」でそのHTMLをArtifactとして公開する、「/figure md」でMermaid入りmdにしてmoで開く、「/figure pr」でブランチの差分から図付きのPR概要を作る。ユーザーが「図にして」「図で見せて」と頼んだときに使う。頼まれていない説明では使わない。
-version: 1.4.1
+description: 会話の説明やPRの概要を開発の図にする。「/figure」で直前の説明を図にしたHTMLを保存する、「/figure publish」でそのHTMLをArtifactとして公開する、「/figure slack」でそのHTMLを自分宛てのSlack DMに送る、「/figure md」でMermaid入りmdにしてmoで開く、「/figure pr」でブランチの差分から図付きのPR概要を作る。ユーザーが「図にして」「図で見せて」と頼んだときに使う。頼まれていない説明では使わない。
+version: 1.5.0
 ---
 
 # Figure スキル
@@ -33,6 +33,19 @@ version: 1.4.1
 1. まだ HTML がなければ `/figure` の1〜3で作る
 2. Artifact ツールで公開する。修正時は同じファイルパスで再公開し、同じ URL を保つ
 3. 返信は結論1〜2行と Artifact の URL だけ
+
+### `/figure slack [対象]`
+
+Slack で見たいときに使う。自分宛ての DM に HTML ファイルをアップロードする（Slack MCP が必要）。Slack は HTML をページとして表示できる。
+
+1. まだ HTML がなければ `/figure` の1〜3で作る
+2. 送り先を決める: `slack_read_user_profile` で自分のユーザー ID を調べ、`slack_list_user_channels`（`types="im"`）でそのユーザー ID の DM の ID を探す
+3. `wc -c < <ファイル>` でバイト数を数え、`slack_get_file_upload_url` にファイル名とバイト数を渡す
+4. 返ってきた URL をシェル変数に入れ、`curl -X POST "$URL" -H "Content-Type: text/html" --data-binary @<ファイル>` で送る
+5. `slack_complete_file_upload` に file ID、自分宛て DM の ID、図のタイトルを渡して共有する
+6. 返信は結論1〜2行とファイルのリンクだけ
+
+送り先は自分宛ての DM だけにする。ほかのチャンネルや人に送るよう頼まれたら、送る前に送り先を確認する（共有したファイルは別の場所に共有し直せない）。修正したときは新しくアップロードし直す。
 
 論点が2つ以上あるときは、ボタンで論点を切り替え、選んだ論点の要素だけ枠を太くしてほかを薄くする（配置と色は変えない）。
 

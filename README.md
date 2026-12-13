@@ -116,7 +116,7 @@ Claude Code plugins by shshimamo
 
 ### figure
 
-会話の説明やPRの概要を開発の図にする。標準は HTML を保存し、Artifact として公開したり、Mermaid入りのmdを [mo](https://github.com/k1LoW/mo) で開いたりもできる。
+会話の説明やPRの概要を開発の図にする。標準は HTML を保存し、Artifact として公開したり、Slack の自分宛て DM に送ったり、Mermaid入りのmdを [mo](https://github.com/k1LoW/mo) で開いたりもできる。
 
 ```
 /plugin install figure@shshimamo-plugins
@@ -126,6 +126,7 @@ Claude Code plugins by shshimamo
 |---------|------|
 | `/figure [対象]` | 直前の説明を図にした HTML（SVG）を保存する |
 | `/figure publish [対象]` | 図の HTML を Artifact として公開する（共有用） |
+| `/figure slack [対象]` | 図の HTML を自分宛ての Slack DM に送る（Slack MCP が必要） |
 | `/figure md [対象]` | Mermaid入りのmdにして mo で開く |
 | `/figure pr` | ブランチの差分から図付きのPR概要を作る（md） |
 
